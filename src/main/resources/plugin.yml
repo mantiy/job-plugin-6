@@ -1,0 +1,18 @@
+name: JobsPlugin
+version: 1.4.0
+main: ir.erfan.jobs.JobsPlugin
+api-version: '26.3'
+depend: [Vault]
+softdepend: [PlaceholderAPI]
+description: Jobs with ages, special items, skills and NPC upgrades
+commands:
+  job:
+    description: Open the jobs menu
+    usage: /job [help|upgrade|info|item|top|quests|pass|monthly|enchant|passedit|premium|reload]
+permissions:
+  jobs.admin:
+    description: Reload the plugin config
+    default: op
+  jobs.pvp.bypass:
+    description: Ignore the PvP-only-for-PvPers rule
+    default: op

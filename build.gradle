@@ -1,0 +1,30 @@
+plugins {
+    id 'java'
+}
+
+group = 'ir.erfan'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+    maven { url = 'https://jitpack.io' }
+    maven { url = 'https://repo.helpch.at/releases/' }
+}
+
+dependencies {
+    // If Gradle cannot find this version, use the latest 26.3 build from the PaperMC site
+    compileOnly 'io.papermc.paper:paper-api:26.3.build.242-stable'
+    compileOnly('com.github.MilkBowl:VaultAPI:1.7') {
+        transitive = false
+    }
+    compileOnly 'me.clip:placeholderapi:2.11.6'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

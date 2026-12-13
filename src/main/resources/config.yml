@@ -1,0 +1,704 @@
+# ============================================================
+#  JobsPlugin - main config
+#  Every section is explained above it. After editing, run /job reload.
+#  Every job has its own section under "jobs" with everything in one place.
+# ============================================================
+
+# ------------------------------------------------------------
+# General settings
+# ------------------------------------------------------------
+general:
+  # Open the job chooser automatically when a player joins without a job.
+  # If false, it only opens with /job.
+  open-menu-on-first-join: true
+
+  # Reopen the menu if a player without a job closes it.
+  # Makes sure nobody plays without a job.
+  force-choose-job: true
+
+  # Title of the job chooser menu.
+  menu-title: "Choose Your Job"
+
+  # Menu slot count. Must be a multiple of 9. 54 = double chest.
+  menu-size: 54
+
+# ------------------------------------------------------------
+# Changing jobs
+# ------------------------------------------------------------
+change-job:
+  # Money a player pays to change jobs.
+  # Higher price = fewer job changes.
+  price: 500.0
+
+  # Time between two job changes, in minutes.
+  # Raise or lower it to make changing jobs harder or easier.
+  # For example 10 = ten minutes, 1440 = one day.
+  cooldown-minutes: 10
+
+# ------------------------------------------------------------
+# Special item protection
+# ------------------------------------------------------------
+item-protection:
+  # Drop on death? false = it never drops, so nobody else can take it.
+  drop-on-death: false
+
+  # Block dropping the item with Q? true = players cannot drop it.
+  prevent-drop-by-hand: true
+
+  # Block putting the item into chests, hoppers, etc.
+  prevent-moving-to-chest: true
+
+  # If the item is lost, players can get it back with /job item.
+  allow-reclaim: true
+
+# ------------------------------------------------------------
+# Special item abilities
+# ------------------------------------------------------------
+abilities:
+  # Base ability cooldown (seconds). Every job can set
+  # special-item.cooldown-seconds in its own section to override this.
+  # The "Faster Cooldown" skill reduces this number.
+  base-cooldown-seconds: 30
+
+# ------------------------------------------------------------
+# PvP rules
+# ------------------------------------------------------------
+pvp:
+  # true = only players whose job has pvp: true (PvPers)
+  # can damage each other. Everyone else can neither hit nor be hit.
+  # Admins with the jobs.pvp.bypass permission are exempt.
+  restrict: true
+
+  # Message shown when someone tries to hit a non-PvPer.
+  message: "Only PvPers can damage each other"
+
+  # Each victim pays only once in this time (hours).
+  # Lower values make farming kills easier.
+  same-victim-cooldown-hours: 24
+
+  # Max paid kills per day, per PvPer.
+  daily-paid-kill-limit: 10
+
+# ------------------------------------------------------------
+# Icons
+# ------------------------------------------------------------
+# Instead of the job name, an icon is shown in the tab list and above the player's head.
+# Icons come from a resource pack font. You must map the \uE0xx codes
+# to item images in your resource pack's font.
+display:
+  # Show the job icon above the head and next to the name in tab.
+  show-above-head: true
+  show-in-tab: true
+
+  # Also show the icon next to the player's name in chat.
+  show-in-chat: true
+
+  # The icon color changes with age so masters stand out from beginners.
+  # The age name is not written, to keep the tab list clean.
+  color-by-age: true
+
+# ------------------------------------------------------------
+# Ages (eight stages)
+# ------------------------------------------------------------
+# Ages are not automatic. When a player has enough XP they get a message
+# that they can age up, and must go back to the spawn NPC and buy the age.
+ages:
+  # How many seconds the age effect lasts after each action.
+  effect-duration-seconds: 30
+
+  list:
+    1:
+      name: "Novice"
+      color: "#9E9E9E"
+      required-xp: 0
+      upgrade-price: 0.0
+      item-max-level: 1
+      effect: null
+    2:
+      name: "Apprentice"
+      color: "#8BC34A"
+      required-xp: 500
+      upgrade-price: 500.0
+      item-max-level: 2
+      effect: "SPEED:0"
+    3:
+      name: "Worker"
+      color: "#4CAF50"
+      required-xp: 1500
+      upgrade-price: 1200.0
+      item-max-level: 3
+      effect: "HASTE:0"
+    4:
+      name: "Skilled"
+      color: "#03A9F4"
+      required-xp: 4000
+      upgrade-price: 3000.0
+      item-max-level: 4
+      effect: "NIGHT_VISION:0"
+    5:
+      name: "Professional"
+      color: "#3F51B5"
+      required-xp: 9000
+      upgrade-price: 7000.0
+      item-max-level: 5
+      effect: "SPEED:1"
+    6:
+      name: "Artisan"
+      color: "#9C27B0"
+      required-xp: 18000
+      upgrade-price: 15000.0
+      item-max-level: 6
+      effect: "HASTE:1"
+    7:
+      name: "Champion"
+      color: "#FF9800"
+      required-xp: 35000
+      upgrade-price: 30000.0
+      item-max-level: 7
+      effect: "RESISTANCE:0"
+    8:
+      name: "Master"
+      color: "#FFD700"
+      required-xp: 70000
+      upgrade-price: 60000.0
+      item-max-level: 10
+      effect: "LUCK:1"
+
+# ------------------------------------------------------------
+# Skills (upgraded through the NPC)
+# ------------------------------------------------------------
+skills:
+  EARN_BOOST:
+    name: "Higher Earnings"
+    description:
+      - "You earn more money from every action."
+    max-level: 5
+    price-per-level: 300.0
+    # Percent added to every reward per level (0.10 = 10%).
+    bonus-per-level: 0.10
+  ABILITY_COOLDOWN:
+    name: "Faster Cooldown"
+    description:
+      - "Your special item ability is ready sooner."
+    max-level: 5
+    price-per-level: 400.0
+    # Seconds removed from the ability cooldown per level.
+    reduce-seconds-per-level: 4
+  XP_BOOST:
+    name: "More Experience"
+    description:
+      - "You gain more XP and reach the next age sooner."
+    max-level: 5
+    price-per-level: 350.0
+    bonus-per-level: 0.10
+
+# ------------------------------------------------------------
+# Daily quests
+# ------------------------------------------------------------
+# Every paid job action counts as +1 progress for every unfinished quest.
+# Quests reset every day. The reward is paid automatically when finished.
+# Players see them with /job quests (max 5 quests).
+daily-quests:
+  enabled: true
+  list:
+    1:
+      name: "Warm-up"
+      actions: 50
+      reward: 100.0
+    2:
+      name: "Hard Worker"
+      actions: 200
+      reward: 400.0
+    3:
+      name: "Workaholic"
+      actions: 500
+      reward: 1200.0
+
+# ------------------------------------------------------------
+# Monthly battle pass
+# ------------------------------------------------------------
+# Every paid job action gives points. Every points-per-level points = 1 level.
+# Each level pays its reward automatically. Skipped days are never lost,
+# you can finish the pass at your own speed. Resets at the start of each month.
+# Two tracks: FREE (everyone) and PREMIUM (bought with real money, see below).
+battle-pass:
+  enabled: true
+  points-per-action: 1
+  points-per-level: 100
+  max-level: 50
+
+  # FREE track money: level N pays reward-base + reward-per-level x (N - 1)
+  reward-base: 100.0
+  reward-per-level: 20.0
+  # Every X levels an extra money bonus is added (0 = no bonus levels).
+  bonus-every: 5
+  bonus-reward: 500.0
+
+  # Item rewards (with names, enchants, etc.) are edited in-game with /job passedit.
+  # Extra FREE rewards on specific levels. commands run from the console,
+  # %player% is replaced with the player's name. description is shown in chat.
+  free-rewards:
+    10:
+      description: "5 Diamonds"
+      commands: ["give %player% diamond 5"]
+    20:
+      description: "16 Golden Carrots"
+      commands: ["give %player% golden_carrot 16"]
+    30:
+      description: "3 Golden Apples"
+      commands: ["give %player% golden_apple 3"]
+    40:
+      description: "10 Diamonds"
+      commands: ["give %player% diamond 10"]
+    50:
+      description: "2 Netherite Ingots"
+      commands: ["give %player% netherite_ingot 2"]
+
+  # PREMIUM track. A player has it when they own the permission below.
+  # Players who get premium in the middle of the month receive all the
+  # premium rewards of the levels they already reached.
+  premium:
+    enabled: true
+    permission: "jobs.pass.premium"
+    # Shown to players without premium in /job pass. Put your store link here.
+    buy-message: "Get the Premium pass for bigger rewards! p12p.ir/store"
+    # Commands used by /job premium give|remove <player> [days].
+    # They run from the console. Works with LuckPerms by default.
+    # You can put "job premium give {name} 30" in your store (Tebex etc.) as the purchase command.
+    default-days: 30
+    grant-command: "lp user %player% permission settemp jobs.pass.premium true %days%d"
+    remove-command: "lp user %player% permission unset jobs.pass.premium"
+    # PREMIUM money on EVERY level: reward-base + reward-per-level x (N - 1)
+    reward-base: 250.0
+    reward-per-level: 40.0
+
+  # Extra PREMIUM rewards on specific levels (same format as free-rewards).
+  premium-rewards:
+    5:
+      description: "8 Diamonds"
+      commands: ["give %player% diamond 8"]
+    10:
+      description: "16 Experience Bottles"
+      commands: ["give %player% experience_bottle 16"]
+    15:
+      description: "Enchanted Golden Apple"
+      commands: ["give %player% enchanted_golden_apple 1"]
+    20:
+      description: "32 Diamonds"
+      commands: ["give %player% diamond 32"]
+    25:
+      description: "4 Netherite Scraps"
+      commands: ["give %player% netherite_scrap 4"]
+    30:
+      description: "3 Enchanted Golden Apples"
+      commands: ["give %player% enchanted_golden_apple 3"]
+    40:
+      description: "5 Netherite Ingots"
+      commands: ["give %player% netherite_ingot 5"]
+    50:
+      description: "10 Netherite Ingots + 20000 $"
+      commands:
+        - "give %player% netherite_ingot 10"
+        - "eco give %player% 20000"
+
+# ------------------------------------------------------------
+# Monthly leaderboard rewards
+# ------------------------------------------------------------
+# Players who earned the most money from their jobs in a month win prizes
+# when the month ends. First number = 1st place, and so on.
+# Players see the standings with /job monthly.
+monthly-rewards:
+  enabled: true
+  prizes: [5000.0, 3000.0, 1500.0]
+
+# ------------------------------------------------------------
+# Craft restrictions
+# ------------------------------------------------------------
+# Set enabled: false anywhere below to turn that rule off.
+# Admins with the jobs.craft.bypass permission ignore all of these.
+craft-restrictions:
+  enabled: true
+  message: "You can't craft this item."
+
+  # Nobody can craft tools above this tier. Players get better tools
+  # only from their job items. Tiers: WOODEN, GOLDEN, STONE, COPPER, IRON, DIAMOND, NETHERITE
+  # tools: the tool types that are limited (PICKAXE, AXE, HOE, SHOVEL, SWORD).
+  # This also blocks upgrading to a higher tier in the smithing table.
+  tier-limit:
+    enabled: true
+    max-tier: IRON
+    tools: [PICKAXE, AXE, HOE]
+
+  # Items that only one job may craft (checked before tier-limit).
+  # Format:  ITEM: JOB_KEY
+  # Everyone else can't craft them at all.
+  job-only:
+    enabled: true
+    items:
+      DIAMOND_HOE: FARMER
+      NETHERITE_HOE: FARMER
+
+# ------------------------------------------------------------
+# Item upgrade
+# ------------------------------------------------------------
+item-upgrade:
+  # Item upgrade price = this number x the item's current level.
+  price-per-level: 500.0
+
+# ============================================================
+# Jobs
+# ============================================================
+# Every job is its own section. To change something, edit only that section.
+#
+# name:           name shown in menus and messages
+# color:          color of the job name and its item (hex)
+# icon:           icon code in the resource pack font (head, tab, chat)
+# menu-icon:      item shown in the job chooser menu
+# description:    short job description in the menu
+# xp-per-action:  XP gained per action
+# daily-cap:      max daily income from this job (unlimited if omitted)
+# pvp:            true = this job takes part in PvP
+#
+# special-item:   special item given at level 1 when the job is chosen
+#   material:        item material
+#   name:            item name
+#   ability:         item ability (right click)
+#   cooldown-seconds: cooldown for this job (optional)
+#   lore:            ability description and how-to, under the item name and in the menu
+#   upgrade-info:    what upgrading improves
+#   enchants:        enchantments that grow with item level:
+#                    start = enchant level at item level 1
+#                    per-level = gained per item level (0.5 = one every two levels)
+#                    max = cap
+#   damage-bonus-per-level: extra damage per item level (0.05 = 5%)
+jobs:
+
+  # ---------------------------------------------------------
+  # Farmer
+  # ---------------------------------------------------------
+  FARMER:
+    name: "Farmer"
+    color: "#7CFC00"
+    icon: "\uE001"
+    menu-icon: GOLDEN_CARROT
+    description:
+      - "Harvest crops and earn money."
+    xp-per-action: 2
+    # Money per harvested crop (ripe crops only)
+    break-rewards:
+      WHEAT: 2.0
+      CARROTS: 2.0
+      POTATOES: 2.0
+      BEETROOTS: 2.0
+      NETHER_WART: 2.5
+    special-item:
+      material: DIAMOND_HOE
+      name: "Harvest Hoe"
+      ability: HARVEST_AREA
+      lore:
+        - "Ability: harvests and replants nearby crops"
+        - "Use: right click on farmland"
+      upgrade-info:
+        - "Harvest radius grows"
+        - "Efficiency and Fortune increase"
+      enchants:
+        EFFICIENCY: { start: 2, per-level: 1.0, max: 10 }
+        FORTUNE: { start: 1, per-level: 0.5, max: 5 }
+
+  # ---------------------------------------------------------
+  # Miner
+  # ---------------------------------------------------------
+  MINER:
+    name: "Miner"
+    color: "#B388FF"
+    icon: "\uE002"
+    menu-icon: AMETHYST_CLUSTER
+    description:
+      - "Break ores and earn money."
+    xp-per-action: 3
+    break-rewards:
+      COAL_ORE: 1.0
+      DEEPSLATE_COAL_ORE: 1.0
+      IRON_ORE: 2.0
+      DEEPSLATE_IRON_ORE: 2.0
+      GOLD_ORE: 3.0
+      DEEPSLATE_GOLD_ORE: 3.0
+      DIAMOND_ORE: 10.0
+      DEEPSLATE_DIAMOND_ORE: 10.0
+    special-item:
+      material: DIAMOND_PICKAXE
+      name: "3x3 Pickaxe"
+      ability: BREAK_3X3
+      lore:
+        - "Ability: breaks a 3x3 area"
+        - "Use: right click on a block"
+      upgrade-info:
+        - "Efficiency and Fortune increase"
+      enchants:
+        EFFICIENCY: { start: 2, per-level: 1.0, max: 10 }
+        FORTUNE: { start: 1, per-level: 0.5, max: 5 }
+
+  # ---------------------------------------------------------
+  # Lumberjack
+  # ---------------------------------------------------------
+  LUMBERJACK:
+    name: "Lumberjack"
+    color: "#C68642"
+    icon: "\uE003"
+    menu-icon: SPRUCE_LOG
+    description:
+      - "Chop trees and earn money."
+    xp-per-action: 2
+    break-rewards:
+      OAK_LOG: 1.0
+      BIRCH_LOG: 1.0
+      SPRUCE_LOG: 1.0
+      JUNGLE_LOG: 1.0
+      ACACIA_LOG: 1.0
+      DARK_OAK_LOG: 1.0
+    special-item:
+      material: NETHERITE_AXE
+      name: "Timber Axe"
+      ability: FELL_TREE
+      lore:
+        - "Ability: fells a whole tree in one hit"
+        - "Use: right click on a tree trunk"
+      upgrade-info:
+        - "More blocks are felled at once"
+        - "Efficiency increases"
+      enchants:
+        EFFICIENCY: { start: 2, per-level: 1.0, max: 10 }
+
+  # ---------------------------------------------------------
+  # Fisherman
+  # ---------------------------------------------------------
+  FISHERMAN:
+    name: "Fisherman"
+    color: "#40C4FF"
+    icon: "\uE004"
+    menu-icon: PUFFERFISH
+    description:
+      - "Catch fish and earn money."
+    xp-per-action: 3
+    # Money per fish
+    fish-reward: 4.0
+    special-item:
+      material: FISHING_ROD
+      name: "Grappling Rod"
+      ability: PULL_PLAYER
+      lore:
+        - "Ability: pulls a player toward you"
+        - "Use: cast the hook onto a player"
+      upgrade-info:
+        - "Better catches"
+        - "Pull strength increases"
+      enchants:
+        LUCK_OF_THE_SEA: { start: 1, per-level: 0.5, max: 5 }
+        LURE: { start: 1, per-level: 0.5, max: 5 }
+
+  # ---------------------------------------------------------
+  # Butcher
+  # ---------------------------------------------------------
+  BUTCHER:
+    name: "Butcher"
+    color: "#FF6E6E"
+    icon: "\uE005"
+    menu-icon: COOKED_PORKCHOP
+    description:
+      - "Hunt animals and earn money."
+    xp-per-action: 2
+    kill-rewards:
+      COW: 3.0
+      PIG: 3.0
+      SHEEP: 3.0
+      CHICKEN: 2.0
+    special-item:
+      material: DIAMOND_AXE
+      name: "Butcher Axe"
+      ability: DOUBLE_DROPS
+      lore:
+        - "Ability: animal drops are doubled"
+        - "Use: automatic when you kill an animal with it"
+      upgrade-info:
+        - "Sharpness increases"
+      enchants:
+        SHARPNESS: { start: 1, per-level: 0.5, max: 5 }
+
+  # ---------------------------------------------------------
+  # Doctor
+  # ---------------------------------------------------------
+  DOCTOR:
+    name: "Doctor"
+    color: "#FF80AB"
+    icon: "\uE006"
+    menu-icon: ENCHANTED_GOLDEN_APPLE
+    description:
+      - "Heal wounded players and earn money."
+    xp-per-action: 4
+    # Money per player healed
+    heal-reward: 5.0
+    special-item:
+      material: BLAZE_ROD
+      name: "Healing Rod"
+      ability: HEAL_NEARBY
+      lore:
+        - "Ability: heals nearby players"
+        - "Use: right click"
+      upgrade-info:
+        - "Heals more hearts every level"
+
+  # ---------------------------------------------------------
+  # PvPer
+  # ---------------------------------------------------------
+  # Only PvPers can damage each other (see the pvp rules above).
+  PVPER:
+    name: "PvPer"
+    color: "#FF3D3D"
+    icon: "\uE007"
+    menu-icon: TOTEM_OF_UNDYING
+    description:
+      - "Only PvPers can damage each other."
+      - "If you love PvP, this job is for you."
+    pvp: true
+    xp-per-action: 10
+    # Money for killing another PvPer (with the limits from the pvp section)
+    player-kill-reward: 50.0
+    special-item:
+      material: NETHERITE_SWORD
+      name: "Dash Sword"
+      ability: DASH
+      lore:
+        - "Ability: quick dash forward"
+        - "Use: right click in the air"
+      upgrade-info:
+        - "Sword damage increases"
+        - "Dash gets stronger"
+      damage-bonus-per-level: 0.05
+      enchants:
+        SHARPNESS: { start: 1, per-level: 0.5, max: 5 }
+
+  # ---------------------------------------------------------
+  # Builder
+  # ---------------------------------------------------------
+  BUILDER:
+    name: "Builder"
+    color: "#FFB74D"
+    icon: "\uE008"
+    menu-icon: BRICKS
+    description:
+      - "Place blocks and earn money."
+    xp-per-action: 1
+    # Money per placed block
+    place-reward: 0.3
+    # Prevents place-and-break farming
+    daily-cap: 400.0
+    special-item:
+      material: BREEZE_ROD
+      name: "Builder Wand"
+      ability: BUILD_WAND
+      cooldown-seconds: 8
+      lore:
+        - "Ability: copies the clicked block across a plane next to it"
+        - "Use: right click on a wall or the ground"
+        - "Blocks are taken from your inventory"
+      upgrade-info:
+        - "Every four levels it builds a bigger plane"
+
+  # ---------------------------------------------------------
+  # Explorer
+  # ---------------------------------------------------------
+  EXPLORER:
+    name: "Explorer"
+    color: "#69F0AE"
+    icon: "\uE009"
+    menu-icon: COMPASS
+    description:
+      - "Discover new places and earn money."
+    xp-per-action: 3
+    # Money per newly discovered chunk
+    explore-reward: 2.0
+    daily-cap: 600.0
+    special-item:
+      material: FEATHER
+      name: "Leaping Feather"
+      ability: LEAP
+      cooldown-seconds: 15
+      lore:
+        - "Ability: long leap with a soft landing"
+        - "Use: right click"
+      upgrade-info:
+        - "Leaps get higher and longer"
+
+  # ---------------------------------------------------------
+  # Cook
+  # ---------------------------------------------------------
+  COOK:
+    name: "Cook"
+    color: "#FFD54F"
+    icon: "\uE00A"
+    menu-icon: CAKE
+    description:
+      - "Cook food and earn money."
+    xp-per-action: 2
+    # Money per cooked item taken from a furnace
+    furnace-rewards:
+      COOKED_BEEF: 1.0
+      COOKED_PORKCHOP: 1.0
+      COOKED_CHICKEN: 1.0
+      COOKED_MUTTON: 1.0
+      COOKED_COD: 0.8
+      COOKED_SALMON: 0.8
+      BAKED_POTATO: 0.8
+    # Money per player fed by the cook
+    feed-reward: 2.0
+    special-item:
+      material: BOWL
+      name: "Chef's Bowl"
+      ability: FEAST
+      cooldown-seconds: 20
+      lore:
+        - "Ability: feeds you and nearby players"
+        - "Use: right click"
+      upgrade-info:
+        - "Feeds more every level"
+
+  # ---------------------------------------------------------
+  # Enchanter
+  # ---------------------------------------------------------
+  # Crafts enchanted books ABOVE the vanilla max level (up to 10) with
+  # the Enchanter's Tome menu (right click), then sells them on the auction house.
+  ENCHANTER:
+    name: "Enchanter"
+    color: "#B388FF"
+    icon: "\uE00B"
+    menu-icon: ENCHANTED_BOOK
+    description:
+      - "Craft powerful enchanted books"
+      - "and sell them to other players."
+    xp-per-action: 5
+    special-item:
+      material: BOOK
+      name: "Enchanter's Tome"
+      ability: ENCHANT_BOOKS
+      lore:
+        - "Ability: craft enchanted books up to level 10"
+        - "Use: right click, pick an enchantment and a level"
+      upgrade-info:
+        - "Unlocks higher book levels"
+    enchant-books:
+      enabled: true
+      # Highest book level that can ever be crafted.
+      max-level: 10
+      # Highest level you can craft = item level + level-bonus (capped by max-level).
+      # With 0 you need item level 10 for level-10 books.
+      level-bonus: 0
+      # Book price = price-per-level x level (money).
+      price-per-level: 200.0
+      # Needs this many player XP levels per book level (0 = free).
+      xp-levels-per-level: 2
+      # Max books a player can craft per day (0 = unlimited).
+      daily-limit: 20
+      # Job XP gained per book level.
+      xp-per-level: 5
+      # Enchantments that cannot be crafted.
+      blacklist: [binding_curse, vanishing_curse]
